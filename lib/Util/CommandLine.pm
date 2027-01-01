@@ -65,12 +65,14 @@ sub options {
     my $settings = {};
     GetOptions(
         map {
+            # A leading + is an option prefix, a trailing + is a counter.
+            my ($name) = /^[-+]*([^|=:!+]*)/;
             if (/\{/) {
-                $settings->{ ( split(/[|=]/) )[0] } = [];
-                $_ => $settings->{ ( split(/[|=]/) )[0] };
+                $settings->{$name} = [];
+                $_ => $settings->{$name};
             }
             else {
-                $_ => \$settings->{ ( split(/[|=]/) )[0] };
+                $_ => \$settings->{$name};
             }
         } map { split(/\s+/) } @_, qw( help man )
     ) || pod2usage(0);
